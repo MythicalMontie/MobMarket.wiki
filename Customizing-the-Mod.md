@@ -63,22 +63,22 @@ MobMarket supports dynamic price scaling based on entity attributes and custom N
 
 Each modifier specifies a `type` that determines how entity stats translate into bonus currency value:
 
-### 1. `linear`
+### `Linear`
 Scales the price proportionally based on the difference between the entity's current value and a defined baseline.
 * **Formula:** `currentPrice * clamp(1.0 + ((rawValue - baseline) * multiplierPerUnit), minMultiplier, maxMultiplier)`
 * **Use Case:** Scaling health or damage where every point above a baseline adds a steady percentage increase.
 
-### 2. `flat`
+### `Flat`
 Adds a flat bonus amount to the price if the entity meets a specific numerical threshold.
 * **Formula:** If `rawValue >= threshold`, add `bonusAmount` to the price.
 * **Use Case:** Flat-rate bounties for boss-tier health pools or elite entities.
 
-### 3. `exponential`
+### `Exponential`
 Scales the price exponentially once the entity's value exceeds the baseline.
 * **Formula:** `currentPrice * clamp((rawValue / baseline) ^ multiplierPerUnit, minMultiplier, maxMultiplier)`
 * **Use Case:** Exponential scaling for extremely high-tier stats or custom attributes.
 
-### 4. `match`
+### `Match`
 Checks if the entity's attribute or NBT value precisely matches a target threshold (within a tiny tolerance of `0.0001`).
 * **Formula:** If `rawValue == threshold`, add `bonusAmount`.
 * **Use Case:** Triggering unique flat bonuses for exact milestone values.
